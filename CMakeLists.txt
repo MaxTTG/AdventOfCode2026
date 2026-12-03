@@ -26,6 +26,8 @@ target_include_directories(aoc_core PUBLIC
 set(AOC_DAY_SOURCES
     # BEGIN AOC DAY SOURCES
     days/day_01.cpp
+    days/day_02.cpp
+    days/day_03.cpp
     # END AOC DAY SOURCES
 )
 

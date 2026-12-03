@@ -53,6 +53,7 @@ int main(int argc, char* argv[]) {
     }
 
     const auto solution = solver(input);
-    std::cout << "Part 1: " << solution.part1 << '\n' << "Part 2: " << solution.part2 << '\n';
+    std::string answer  = "Part 1: " + solution.part1 + '\n' + "Part 2: " + solution.part2 + '\n';
+    std::cout << answer << std::endl;
     return 0;
 }
