@@ -24,11 +24,12 @@ target_include_directories(aoc_core PUBLIC
 )
 
 set(AOC_DAY_SOURCES
-    # BEGIN AOC DAY SOURCES
+# BEGIN AOC DAY SOURCES
     days/day_01.cpp
     days/day_02.cpp
     days/day_03.cpp
-    # END AOC DAY SOURCES
+    days/day_04.cpp
+# END AOC DAY SOURCES
 )
 
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES
