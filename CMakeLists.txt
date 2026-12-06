@@ -30,6 +30,7 @@ set(AOC_DAY_SOURCES
     days/day_03.cpp
     days/day_04.cpp
     days/day_05.cpp
+    days/day_06.cpp
 # END AOC DAY SOURCES
 )
 
