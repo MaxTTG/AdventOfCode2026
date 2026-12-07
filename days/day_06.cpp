@@ -1,11 +1,10 @@
+#include <algorithm>
 #include <istream>
 #include <map>
 #include <queue>
-#include <algorithm>
 
 #include "aoc/registry.hpp"
 #include "aoc/solution.hpp"
-#include "helpers/input.h"
 #include "helpers/parse.h"
 #include "helpers/point.h"
 
@@ -23,20 +22,21 @@ int graph_center(const Graph& g) {
         int ecc = 0;
 
         while (!q.empty()) {
-            const int v = q.front(); q.pop();
+            const int v = q.front();
+            q.pop();
             const int d = dist.at(v);
-            ecc = std::max(ecc, d);
+            ecc         = std::max(ecc, d);
             if (auto it = g.find(v); it != g.end())
                 for (int to : it->second)
                     if (dist.emplace(to, d + 1).second)
                         q.push(to);
         }
 
-        if (dist.size() != g.size()) 
+        if (dist.size() != g.size())
             continue;
-        if (ecc < best_ecc) { 
-            best_ecc = ecc; 
-            best = start; 
+        if (ecc < best_ecc) {
+            best_ecc = ecc;
+            best     = start;
         }
     }
 

@@ -1,13 +1,10 @@
-#include <istream>
 #include <algorithm>
-#include <set>
-#include <unordered_set>
-#include <unordered_map>
+#include <istream>
 #include <queue>
+#include <unordered_set>
 
 #include "aoc/registry.hpp"
 #include "aoc/solution.hpp"
-#include "helpers/input.h"
 #include "helpers/parse.h"
 
 namespace {
@@ -15,21 +12,20 @@ namespace {
 class Button {
 public:
     Button(uint8_t v) : val(v) {}
-    virtual void press() = 0;
+    virtual void press()                  = 0;
     virtual uint64_t pressFor(uint64_t v) = 0;
     static void reset() { value = 0; }
     static uint64_t get_value() { return value; }
+
 protected:
     inline static uint64_t value = 0;
     uint8_t val;
 };
 
-class AddButton final: public Button { 
+class AddButton final: public Button {
 public:
     AddButton(uint8_t v) : Button(v) {}
-    void press() override { 
-        value = value * 10 + val;
-    }
+    void press() override { value = value * 10 + val; }
     uint64_t pressFor(uint64_t v) override {
         uint64_t result = v * 10 + val;
         return result < 10000 ? result : v;
@@ -39,9 +35,7 @@ public:
 class MultButton final: public Button {
 public:
     MultButton(uint8_t v) : Button(v) {}
-    void press() override {
-        value *= val;
-    }
+    void press() override { value *= val; }
     uint64_t pressFor(uint64_t v) override {
         uint64_t result = v * val;
         return result < 10000 ? result : v;
@@ -51,9 +45,7 @@ public:
 class DivButton: public Button {
 public:
     DivButton(uint8_t v) : Button(v) {}
-    void press() override { 
-        value /= val;
-    }
+    void press() override { value /= val; }
     uint64_t pressFor(uint64_t v) override {
         uint64_t result = v / val;
         return result < 10000 ? result : v;
@@ -63,7 +55,7 @@ public:
 class ChangeButton final: public Button {
 public:
     ChangeButton(uint8_t v, uint8_t t) : Button(v), to(t) {}
-    void press() override { 
+    void press() override {
         std::string str = std::to_string(value);
         std::replace(str.begin(), str.end(), '0' + val, '0' + to);
         value = std::stoi(str);
@@ -74,6 +66,7 @@ public:
         uint64_t result = std::stoi(str);
         return result < 10000 ? result : v;
     }
+
 private:
     uint8_t to;
 };
@@ -113,32 +106,32 @@ public:
 };
 
 static std::unique_ptr<Button> create_button(std::string_view str) {
-    if (str.size() < 3 || str.front() != '[' || str.back() != ']') 
+    if (str.size() < 3 || str.front() != '[' || str.back() != ']')
         throw std::invalid_argument("Invalid button format: " + std::string(str));
 
     // [A]
-    if (str.size() == 3 && std::isdigit(str[1])) 
+    if (str.size() == 3 && std::isdigit(str[1]))
         return std::make_unique<AddButton>(str[1] - '0');
 
     // [*A] [/A]
     if (str.size() == 4 && std::isdigit(str[2])) {
         uint8_t digit = str[2] - '0';
-        if (str[1] == '*') 
+        if (str[1] == '*')
             return std::make_unique<MultButton>(digit);
-        if (str[1] == '/') 
+        if (str[1] == '/')
             return std::make_unique<DivButton>(digit);
     }
 
     // [oct]
-    if (str == "[oct]") 
+    if (str == "[oct]")
         return std::make_unique<OctButton>();
 
     // [bksp]
-    if (str == "[bksp]") 
+    if (str == "[bksp]")
         return std::make_unique<BkspButton>();
 
     // [A->B]
-    if (str.size() == 6 && str[2] == '-' && str[3] == '>' && std::isdigit(str[1]) && std::isdigit(str[4])) 
+    if (str.size() == 6 && str[2] == '-' && str[3] == '>' && std::isdigit(str[1]) && std::isdigit(str[4]))
         return std::make_unique<ChangeButton>(str[1] - '0', str[4] - '0');
 
     throw std::invalid_argument("Unknown button: " + std::string(str));
