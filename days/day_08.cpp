@@ -27,17 +27,17 @@ std::string calcPass(const std::string& seed, uint64_t start, uint64_t length) {
             idx        = 2 * (N - 1) - k;
         }
 
-        result += seed[static_cast<size_t>(idx)];
+        result += seed[idx];
     }
 
     return result;
 }
 
 std::string part1(std::istream& input) {
-    auto in          = aoc::helpers::read_words(input);
-    std::string seed = in[0][1];
-    int passStart    = std::stoi(in[1][2]);
-    int passLength   = std::stoi(in[2][2]);
+    auto in             = aoc::helpers::read_words(input);
+    std::string seed    = in[0][1];
+    uint64_t passStart  = std::stoi(in[1][2]);
+    uint64_t passLength = std::stoi(in[2][2]);
 
     return calcPass(seed, passStart, passLength);
 }
