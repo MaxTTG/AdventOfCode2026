@@ -230,4 +230,33 @@ template <std::integral T>
     return values;
 }
 
+[[nodiscard]] inline std::vector<std::vector<std::string>> read_words(std::istream& input, char delimiter = '\0') {
+    std::vector<std::vector<std::string>> rows;
+    std::string line;
+    while (detail::read_normalized_line(input, line)) {
+        if (detail::is_blank_line(line)) {
+            continue;
+        }
+        auto& row = rows.emplace_back();
+        detail::visit_fields(line, delimiter, [&](std::string_view field, std::size_t) { row.emplace_back(field); });
+    }
+    return rows;
+}
+
+[[nodiscard]] inline std::vector<std::string_view> split(std::string_view text, char delimiter = ' ') {
+    std::vector<std::string_view> result;
+    std::size_t start = 0;
+
+    while (true) {
+        const auto end = text.find(delimiter, start);
+        result.push_back(text.substr(start, end - start));
+        if (end == std::string_view::npos) {
+            break;
+        }
+        start = end + 1;
+    }
+
+    return result;
+}
+
 }  // namespace aoc::helpers
